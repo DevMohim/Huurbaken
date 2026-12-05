@@ -1,8 +1,9 @@
 "use client";
 
+import type { ChangeEvent } from "react";
 import { Check, Hammer, Sparkles, Gem, type LucideIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useWatch, useForm } from "react-hook-form";
 import { z } from "zod";
 import { conditions, type Condition } from "@/lib/lead";
 import type { LeadDraft } from "@/lib/lead-draft";
@@ -69,7 +70,7 @@ export function StepTwo({ draft, onContinue, onBack }: StepTwoProps) {
     getValues,
     setValue,
     clearErrors,
-    watch,
+    control,
     setError,
     formState: { errors },
   } = useForm<StepTwoValues>({
@@ -85,11 +86,11 @@ export function StepTwo({ draft, onContinue, onBack }: StepTwoProps) {
     },
   });
 
-  const rentUnknown = watch("annualNetRentUnknown");
+  const rentUnknown = useWatch({ control, name: "annualNetRentUnknown" });
 
   const plzField = register("plz");
 
-  const handleUnknownChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUnknownChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.checked) {
       setValue("annualNetRent", null);
       clearErrors("annualNetRent");

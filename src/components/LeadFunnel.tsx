@@ -1,163 +1,247 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  ArrowRight,
-  Building,
-  Building2,
-  Check,
-  Home,
-  Store,
-  type LucideIcon,
-} from "lucide-react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { useLeadDraft } from "@/lib/lead-draft";
-import { propertyTypes, type PropertyType } from "@/lib/lead";
+import { useState } from "react";
+import Link from "next/link";
+import { Check } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { useLeadDraft, type LeadDraft } from "@/lib/lead-draft";
+import { useData } from "@/lib/data-context";
+import { summarizeLead } from "@/lib/format";
+import { leadPayloadSchema, type LeadPayload } from "@/lib/lead-schema";
+import { StepOne } from "./lead-funnel/StepOne";
+import { StepTwo, stepTwoToDraft, type StepTwoValues } from "./lead-funnel/StepTwo";
+import {
+  StepThree,
+  stepThreeToDraft,
+  type StepThreeValues,
+} from "./lead-funnel/StepThree";
+import {
+  StepFour,
+  stepFourToDraft,
+  type StepFourValues,
+} from "./lead-funnel/StepFour";
 
 const TOTAL_STEPS = 4;
 const STEP_KEYS = ["type", "details", "timeline", "contact"] as const;
 
-const TYPE_ICONS: Record<PropertyType, LucideIcon> = {
-  eigentumswohnung: Building2,
-  mehrfamilienhaus: Building,
-  einfamilienhaus: Home,
-  wohngeschaeftshaus: Store,
+type Confirmation = {
+  referenceId: string;
+  createdAt: string;
+  payload: LeadPayload;
 };
 
-const stepOneSchema = z.object({
-  propertyType: z.enum(propertyTypes),
-});
+function buildPayload(
+  draft: LeadDraft,
+  values: StepFourValues,
+): LeadPayload | null {
+  const { propertyType, plz, city, livingArea, rentedUnits, condition, timeline } =
+    draft;
+  if (
+    !propertyType ||
+    !plz ||
+    !city ||
+    livingArea === undefined ||
+    rentedUnits === undefined ||
+    draft.annualNetRent === undefined ||
+    !condition ||
+    !timeline ||
+    !values.privacyConsent
+  ) {
+    return null;
+  }
+  const stepFour = stepFourToDraft(values);
+  return {
+    propertyType,
+    plz,
+    city,
+    livingArea,
+    rentedUnits,
+    annualNetRent: draft.annualNetRent,
+    condition,
+    timeline,
+    salutation: values.salutation,
+    fullName: stepFour.fullName ?? values.fullName,
+    email: stepFour.email ?? values.email,
+    phone: stepFour.phone ?? values.phone,
+    callbackPreference: values.callbackPreference,
+    ...(stepFour.notes ? { notes: stepFour.notes } : {}),
+    privacyConsent: values.privacyConsent,
+  };
+}
 
-type StepOneValues = z.infer<typeof stepOneSchema>;
-
-type StepOneProps = {
-  defaultPropertyType?: PropertyType;
-  onContinue: (propertyType: PropertyType) => void;
-};
-
-function StepOne({ defaultPropertyType, onContinue }: StepOneProps) {
-  const { t } = useLanguage();
-  const values = useMemo(
-    () =>
-      defaultPropertyType ? { propertyType: defaultPropertyType } : undefined,
-    [defaultPropertyType],
-  );
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<StepOneValues>({
-    resolver: zodResolver(stepOneSchema),
-    values,
-  });
+function ConfirmationView({ confirmation }: { confirmation: Confirmation }) {
+  const { t, locale } = useLanguage();
+  const rows = summarizeLead(confirmation.payload, locale, t);
+  const date = new Intl.DateTimeFormat(
+    locale === "de" ? "de-DE" : "en-GB",
+    { dateStyle: "medium", timeStyle: "short" },
+  ).format(new Date(confirmation.createdAt));
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit((data) => onContinue(data.propertyType))}
-    >
-      <h3
-        id="step1-heading"
-        className="text-lg font-semibold text-[#0F172A] sm:text-xl"
-      >
-        {t.funnel.step1.heading}
-      </h3>
+    <div className="rounded-xl border border-[#FED7AA] bg-[#FFF7ED] p-5 sm:p-6">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C2410C] text-white"
+        >
+          <Check className="h-5 w-5" strokeWidth={3} />
+        </span>
+        <h3 className="text-lg font-semibold text-[#0F172A] sm:text-xl">
+          {t.funnel.confirmation.heading}
+        </h3>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+        {t.funnel.confirmation.note}
+      </p>
 
-      <div
-        role="radiogroup"
-        aria-labelledby="step1-heading"
-        aria-describedby={errors.propertyType ? "step1-error" : undefined}
-        className="mt-4 grid gap-4 sm:grid-cols-2"
-      >
-        {propertyTypes.map((type) => {
-          const Icon = TYPE_ICONS[type];
-          return (
-            <label
-              key={type}
-              className="relative flex cursor-pointer items-start gap-3.5 rounded-xl border-2 border-[#E2E8F0] bg-white p-4 transition-colors hover:border-[#CBD5E1] hover:bg-[#F8FAFC] has-[:checked]:border-[#C2410C] has-[:checked]:bg-[#FFF7ED] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#C2410C]"
-            >
-              <input
-                type="radio"
-                value={type}
-                className="peer sr-only"
-                {...register("propertyType")}
-              />
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-[#0F172A] transition-colors peer-checked:bg-[#C2410C] peer-checked:text-white">
-                <Icon aria-hidden="true" className="h-5 w-5" />
-              </span>
-              <span className="flex-1 pt-3 text-sm font-semibold leading-snug text-[#0F172A]">
-                {t.propertyTypes[type]}
-              </span>
-              <span
-                aria-hidden="true"
-                className="mt-1.5 hidden h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C2410C] text-white peer-checked:flex"
-              >
-                <Check className="h-3 w-3" strokeWidth={3} />
-              </span>
-            </label>
-          );
-        })}
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          {t.fields.reference}
+        </span>
+        <code className="text-sm font-bold text-[#0F172A]">
+          {confirmation.referenceId}
+        </code>
+        <span className="ml-auto text-xs text-[#64748B]">
+          {t.fields.received}:{" "}
+          <time dateTime={confirmation.createdAt}>{date}</time>
+        </span>
       </div>
 
-      {errors.propertyType && (
-        <p
-          id="step1-error"
-          role="alert"
-          className="mt-3 text-sm text-[#B91C1C]"
-        >
-          {t.funnel.step1.error}
-        </p>
-      )}
+      <h4 className="mt-5 text-sm font-semibold text-[#0F172A]">
+        {t.funnel.confirmation.summaryTitle}
+      </h4>
+      <dl className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+        {rows.map((row) => (
+          <div
+            key={row.key}
+            className="flex items-baseline justify-between gap-3 border-b border-[#F1F5F9] pb-1.5 text-sm"
+          >
+            <dt className="text-[#64748B]">{t.fields[row.key]}</dt>
+            <dd className="text-right font-medium text-[#0F172A]">
+              {row.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="mt-6 flex justify-end">
-        <button
-          type="submit"
-          className="inline-flex h-[42px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C2410C] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] sm:w-auto"
+      <p className="mt-5">
+        <Link
+          href="/admin/leads"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] underline underline-offset-2"
         >
-          {t.funnel.step1.continue}
-          <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </button>
-      </div>
-    </form>
+          {t.funnel.confirmation.viewAll}
+        </Link>
+      </p>
+    </div>
   );
 }
 
 export function LeadFunnel() {
   const { t } = useLanguage();
   const { draft, updateDraft } = useLeadDraft();
+  const { addData } = useData();
   const [currentStep, setCurrentStep] = useState(1);
-  const [confirmed, setConfirmed] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
-  function handleStepOneContinue(propertyType: PropertyType) {
-    updateDraft({ propertyType });
-    if (renderStep(currentStep + 1)) {
-      setCurrentStep((step) => step + 1);
-      setConfirmed(false);
-    } else {
-      setConfirmed(true);
+  const advance = () => {
+    setSubmitError(null);
+    setCurrentStep((step) => step + 1);
+  };
+
+  const goBack = () => {
+    setSubmitError(null);
+    setCurrentStep((step) => step - 1);
+  };
+
+  function submitLead(values: StepFourValues) {
+    const payload = buildPayload(draft, values);
+    if (!payload) {
+      setSubmitError(t.funnel.errors.incomplete);
+      return;
+    }
+    // Final full-payload validation (replaces the former server-side pass).
+    const parsed = leadPayloadSchema.safeParse(payload);
+    if (!parsed.success) {
+      setSubmitError(t.funnel.errors.validation);
+      return;
+    }
+    try {
+      const lead = addData(parsed.data);
+      setSubmitError(null);
+      setConfirmation({
+        referenceId: lead.referenceId,
+        createdAt: lead.createdAt,
+        payload: parsed.data,
+      });
+    } catch {
+      // localStorage unavailable (private mode) or quota exceeded.
+      setSubmitError(t.funnel.errors.storage);
     }
   }
 
-  const renderStep = (step: number): ReactNode => {
-    switch (step) {
+  const renderStep = () => {
+    switch (currentStep) {
       case 1:
         return (
           <StepOne
             key="step-1"
             defaultPropertyType={draft.propertyType}
-            onContinue={handleStepOneContinue}
+            onContinue={(propertyType) => {
+              updateDraft({ propertyType });
+              advance();
+            }}
           />
         );
-      // Steps 2–4 (Eckdaten, Zeitrahmen, Kontaktdaten) follow in later work;
-      // renderStep returns null for them, so Continue confirms inline until then.
+      case 2:
+        return (
+          <StepTwo
+            key="step-2"
+            draft={draft}
+            onContinue={(values: StepTwoValues) => {
+              updateDraft(stepTwoToDraft(values));
+              advance();
+            }}
+            onBack={(values: StepTwoValues) => {
+              updateDraft(stepTwoToDraft(values));
+              goBack();
+            }}
+          />
+        );
+      case 3:
+        return (
+          <StepThree
+            key="step-3"
+            draft={draft}
+            onContinue={(values: StepThreeValues) => {
+              updateDraft(stepThreeToDraft(values));
+              advance();
+            }}
+            onBack={(values: StepThreeValues) => {
+              updateDraft(stepThreeToDraft(values));
+              goBack();
+            }}
+          />
+        );
+      case 4:
+        return (
+          <StepFour
+            key="step-4"
+            draft={draft}
+            onContinue={submitLead}
+            onBack={(values: StepFourValues) => {
+              updateDraft(stepFourToDraft(values));
+              goBack();
+            }}
+          />
+        );
       default:
         return null;
     }
   };
+
+  // After a successful submission every step shows as complete.
+  const progressStep = confirmation ? TOTAL_STEPS + 1 : currentStep;
 
   return (
     <section
@@ -183,7 +267,7 @@ export function LeadFunnel() {
           <div className="mt-8">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
               {t.funnel.stepOf
-                .replace("{current}", String(currentStep))
+                .replace("{current}", String(Math.min(currentStep, TOTAL_STEPS)))
                 .replace("{total}", String(TOTAL_STEPS))}
             </p>
             <ol
@@ -192,8 +276,8 @@ export function LeadFunnel() {
             >
               {STEP_KEYS.map((key, index) => {
                 const number = index + 1;
-                const isCurrent = number === currentStep;
-                const isComplete = number < currentStep;
+                const isCurrent = number === progressStep;
+                const isComplete = number < progressStep;
                 return (
                   <li
                     key={key}
@@ -235,7 +319,7 @@ export function LeadFunnel() {
                       <span
                         aria-hidden="true"
                         className={`h-px min-w-4 flex-1 ${
-                          number < currentStep
+                          number < progressStep
                             ? "bg-[#0F172A]"
                             : "bg-[#E2E8F0]"
                         }`}
@@ -249,18 +333,17 @@ export function LeadFunnel() {
 
           {/* Step content */}
           <div className="mt-8 border-t border-[#E2E8F0] pt-8">
-            {renderStep(currentStep)}
-            {confirmed && (
+            {confirmation ? (
+              <ConfirmationView confirmation={confirmation} />
+            ) : (
+              renderStep()
+            )}
+            {submitError && (
               <p
-                role="status"
-                className="mt-4 flex items-center gap-2 text-sm font-medium text-[#0F172A]"
+                role="alert"
+                className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#B91C1C]"
               >
-                <Check
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-[#C2410C]"
-                  strokeWidth={3}
-                />
-                {t.funnel.status}
+                {submitError}
               </p>
             )}
           </div>

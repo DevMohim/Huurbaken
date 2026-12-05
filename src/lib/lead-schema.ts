@@ -19,8 +19,9 @@ export const phoneSchema = z
   });
 
 /**
- * Full lead payload – validated again on the server in POST /api/leads,
- * regardless of the per-step validation that already ran in the browser.
+ * Full lead payload – re-validated as a whole before it is written to
+ * localStorage, in addition to the per-step validation while filling the
+ * funnel.
  */
 export const leadPayloadSchema = z.object({
   propertyType: z.enum(propertyTypes),

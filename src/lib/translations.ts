@@ -148,19 +148,17 @@ const de = {
         "Ich willige in die Verarbeitung meiner Angaben zur Bearbeitung meiner Bewertungsanfrage ein.",
       privacyLink: "Datenschutzhinweise ansehen",
       submit: "Anfrage absenden",
-      submitting: "Wird gesendet …",
       errors: {
         salutation: "Bitte wählen Sie eine Anrede.",
         name: "Bitte geben Sie Ihren vollständigen Namen an.",
         email: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
         phone: "Bitte geben Sie eine gültige Telefonnummer an.",
         callback: "Bitte wählen Sie eine Rückrufpräferenz.",
+        notes: "Die Anmerkungen sind zu lang (max. 2.000 Zeichen).",
         consent: "Bitte bestätigen Sie die Datenschutzhinweise.",
       },
     },
     errors: {
-      network:
-        "Es ist ein Fehler aufgetreten. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       validation:
         "Einige Angaben konnten nicht verarbeitet werden. Bitte prüfen Sie Ihre Eingaben.",
       storage:
@@ -174,6 +172,7 @@ const de = {
       summaryTitle: "Ihre Angaben im Überblick",
       unknown: "Weiß ich gerade nicht",
       consentGiven: "Erteilt",
+      viewAll: "Alle gespeicherten Anfragen ansehen",
     },
   },
   legal: {
@@ -224,18 +223,14 @@ const de = {
     },
   },
   admin: {
-    title: "Demo-Ansicht: Leads",
+    title: "Gespeicherte Anfragen",
     warning:
-      "Demo-Ansicht – nur zur lokalen Inspektion. Keine produktionsreife Zugriffskontrolle.",
-    tokenNote:
-      "ADMIN_TOKEN ist nicht gesetzt. In der Produktion bleibt diese Seite gesperrt, solange kein Token konfiguriert ist.",
-    restricted:
-      "Diese Ansicht ist gesperrt, solange in der Produktion kein ADMIN_TOKEN konfiguriert ist.",
-    loginTitle: "Zugang eingeben",
-    loginLabel: "Admin-Token",
-    loginButton: "Anmelden",
-    loginError: "Das Token ist ungültig.",
-    empty: "Noch keine Leads gespeichert.",
+      "Demo-Ansicht – diese Daten stammen ausschließlich aus dem localStorage dieses Browsers.",
+    localNote:
+      "Die Anfragen werden nur lokal in diesem Browser gespeichert und nie an einen Server übertragen.",
+    empty: "Noch keine Anfragen gespeichert.",
+    delete: "Eintrag löschen",
+    clearAll: "Alle löschen",
   },
 };
 
@@ -386,19 +381,17 @@ const en: Translations = {
         "I consent to the processing of my details for the handling of my valuation request.",
       privacyLink: "View privacy notice",
       submit: "Submit request",
-      submitting: "Sending …",
       errors: {
         salutation: "Please select a salutation.",
         name: "Please enter your full name.",
         email: "Please enter a valid email address.",
         phone: "Please enter a valid phone number.",
         callback: "Please select a callback preference.",
+        notes: "The notes are too long (max. 2,000 characters).",
         consent: "Please confirm the privacy notice.",
       },
     },
     errors: {
-      network:
-        "Something went wrong. Please check your connection and try again.",
       validation:
         "Some details could not be processed. Please review your entries.",
       storage:
@@ -411,6 +404,7 @@ const en: Translations = {
       summaryTitle: "Your details at a glance",
       unknown: "I don't know",
       consentGiven: "Given",
+      viewAll: "View all saved requests",
     },
   },
   legal: {
@@ -461,18 +455,14 @@ const en: Translations = {
     },
   },
   admin: {
-    title: "Demo view: Leads",
+    title: "Saved requests",
     warning:
-      "Demo view – for local inspection only. Not a production-grade access control.",
-    tokenNote:
-      "ADMIN_TOKEN is not set. In production this page stays locked until a token is configured.",
-    restricted:
-      "This view is locked in production as long as no ADMIN_TOKEN is configured.",
-    loginTitle: "Enter access",
-    loginLabel: "Admin token",
-    loginButton: "Sign in",
-    loginError: "The token is invalid.",
-    empty: "No leads stored yet.",
+      "Demo view – this data comes exclusively from this browser's localStorage.",
+    localNote:
+      "Requests are stored only in this browser and are never sent to a server.",
+    empty: "No requests stored yet.",
+    delete: "Delete entry",
+    clearAll: "Delete all",
   },
 };
 

@@ -9,6 +9,9 @@ import {
 } from "react";
 import { translations, type Locale, type Translations } from "./translations";
 
+const COOKIE_NAME = "huurbaken_locale";
+const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
+
 type LanguageContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
@@ -17,12 +20,31 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>("de");
+/**
+ * The locale is persisted in a cookie so the server can render the chosen
+ * language on the next request (no flash, correct <html lang>). The root
+ * layout reads the cookie and passes it as `initialLocale`.
+ */
+export function LanguageProvider({
+  children,
+  initialLocale = "de",
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
+  // Keep <html lang> in sync for client-side switches; on load the layout
+  // already renders it from the cookie.
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
+
+  const setLocale = (next: Locale) => {
+    setLocaleState(next);
+    const secure = window.location.protocol === "https:" ? "; secure" : "";
+    document.cookie = `${COOKIE_NAME}=${next}; path=/; max-age=${ONE_YEAR_SECONDS}; samesite=lax${secure}`;
+  };
 
   const value: LanguageContextValue = {
     locale,
