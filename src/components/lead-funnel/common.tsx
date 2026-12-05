@@ -2,8 +2,10 @@
 
 import { ChevronLeft } from "lucide-react";
 
+// text-base (16px) on mobile keeps iOS from auto-zooming on focus and
+// gives a taller touch target; sm: restores the compact 14px desktop size.
 export const FIELD_CLASSES =
-  "w-full rounded-lg border px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0F172A]";
+  "w-full rounded-lg border px-3.5 py-2.5 text-base text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0F172A] sm:text-sm";
 
 export function fieldBorder(isInvalid: boolean): string {
   return isInvalid ? "border-[#DC2626]" : "border-[#CBD5E1]";
@@ -42,7 +44,9 @@ export function StepFooter({
 }: StepFooterProps) {
   return (
     <div
-      className={`mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center ${
+      // Stacked on mobile: Back first, primary action last (thumb-reachable)
+      // and visual order matches tab order.
+      className={`mt-6 flex flex-col gap-3 sm:flex-row sm:items-center ${
         onBack ? "sm:justify-between" : "sm:justify-end"
       }`}
     >

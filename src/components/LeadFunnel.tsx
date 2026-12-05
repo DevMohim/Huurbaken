@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Clock } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { useLeadDraft, type LeadDraft } from "@/lib/lead-draft";
 import { useData } from "@/lib/data-context";
@@ -76,22 +77,36 @@ function ConfirmationView({ confirmation }: { confirmation: Confirmation }) {
     locale === "de" ? "de-DE" : "en-GB",
     { dateStyle: "medium", timeStyle: "short" },
   ).format(new Date(confirmation.createdAt));
+  const callbackWindowText =
+    t.funnel.confirmation.callbackWindow[
+      confirmation.payload.callbackPreference
+    ];
 
   return (
     <div className="rounded-xl border border-[#FED7AA] bg-[#FFF7ED] p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <span
+        <motion.span
           aria-hidden="true"
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{
+            type: "spring",
+            stiffness: 480,
+            damping: 22,
+            delay: 0.12,
+          }}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C2410C] text-white"
         >
           <Check className="h-5 w-5" strokeWidth={3} />
-        </span>
+        </motion.span>
         <h3 className="text-lg font-semibold text-[#0F172A] sm:text-xl">
           {t.funnel.confirmation.heading}
         </h3>
       </div>
       <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-        {t.funnel.confirmation.note}
+        {t.funnel.confirmation.note.replace("{name}", () =>
+          confirmation.payload.fullName,
+        )}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3">
@@ -105,6 +120,21 @@ function ConfirmationView({ confirmation }: { confirmation: Confirmation }) {
           {t.fields.received}:{" "}
           <time dateTime={confirmation.createdAt}>{date}</time>
         </span>
+      </div>
+
+      <div className="mt-3 flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3">
+        <Clock
+          aria-hidden="true"
+          className="mt-0.5 h-4 w-4 shrink-0 text-[#C2410C]"
+        />
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+            {t.funnel.confirmation.callbackWindowLabel}
+          </p>
+          <p className="mt-0.5 text-sm font-medium text-[#0F172A]">
+            {callbackWindowText}
+          </p>
+        </div>
       </div>
 
       <h4 className="mt-5 text-sm font-semibold text-[#0F172A]">
@@ -141,16 +171,21 @@ export function LeadFunnel() {
   const { draft, updateDraft } = useLeadDraft();
   const { addData } = useData();
   const [currentStep, setCurrentStep] = useState(1);
+  // 1 = forward, -1 = back – gives the step transition a direction so
+  // users can see where the flow is moving (orientation).
+  const [direction, setDirection] = useState(1);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
   const advance = () => {
     setSubmitError(null);
+    setDirection(1);
     setCurrentStep((step) => step + 1);
   };
 
   const goBack = () => {
     setSubmitError(null);
+    setDirection(-1);
     setCurrentStep((step) => step - 1);
   };
 
@@ -169,6 +204,7 @@ export function LeadFunnel() {
     try {
       const lead = addData(parsed.data);
       setSubmitError(null);
+      setDirection(1);
       setConfirmation({
         referenceId: lead.referenceId,
         createdAt: lead.createdAt,
@@ -333,11 +369,21 @@ export function LeadFunnel() {
 
           {/* Step content */}
           <div className="mt-8 border-t border-[#E2E8F0] pt-8">
-            {confirmation ? (
-              <ConfirmationView confirmation={confirmation} />
-            ) : (
-              renderStep()
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={confirmation ? "confirmation" : `step-${currentStep}`}
+                initial={{ opacity: 0, x: direction * 28 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: direction * -28 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+              >
+                {confirmation ? (
+                  <ConfirmationView confirmation={confirmation} />
+                ) : (
+                  renderStep()
+                )}
+              </motion.div>
+            </AnimatePresence>
             {submitError && (
               <p
                 role="alert"

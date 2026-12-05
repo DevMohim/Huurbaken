@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { cookies } from "next/headers";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { DataProvider } from "@/lib/data-context";
 import { LanguageProvider } from "@/lib/language-context";
 import { LeadDraftProvider } from "@/lib/lead-draft";
+import { MotionProvider } from "@/lib/motion-provider";
 import type { Locale } from "@/lib/translations";
 import "./globals.css";
 
@@ -30,12 +32,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang={locale} className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <LanguageProvider initialLocale={locale}>
-          <LeadDraftProvider>
-            <DataProvider>
-              <Header />
-              {children}
-            </DataProvider>
-          </LeadDraftProvider>
+          <MotionProvider>
+            <LeadDraftProvider>
+              <DataProvider>
+                <Header />
+                {children}
+                <Footer />
+              </DataProvider>
+            </LeadDraftProvider>
+          </MotionProvider>
         </LanguageProvider>
       </body>
     </html>

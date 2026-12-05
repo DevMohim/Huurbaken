@@ -182,24 +182,32 @@ export function StepTwo({ draft, onContinue, onBack }: StepTwoProps) {
           >
             {t.funnel.step2.areaLabel}
           </label>
-          <input
-            {...register("livingArea", { valueAsNumber: true })}
-            id="step2-area"
-            type="number"
-            inputMode="decimal"
-            min={10}
-            max={20000}
-            step="any"
-            required
-            placeholder={t.funnel.step2.areaPlaceholder}
-            aria-invalid={errors.livingArea ? true : undefined}
-            aria-describedby={
-              errors.livingArea ? "step2-area-error" : undefined
-            }
-            className={`${FIELD_CLASSES} ${fieldBorder(
-              Boolean(errors.livingArea),
-            )}`}
-          />
+          <div className="relative">
+            <input
+              {...register("livingArea", { valueAsNumber: true })}
+              id="step2-area"
+              type="number"
+              inputMode="decimal"
+              min={10}
+              max={20000}
+              step="any"
+              required
+              placeholder={t.funnel.step2.areaPlaceholder}
+              aria-invalid={errors.livingArea ? true : undefined}
+              aria-describedby={
+                errors.livingArea ? "step2-area-error" : undefined
+              }
+              className={`${FIELD_CLASSES} pr-11 ${fieldBorder(
+                Boolean(errors.livingArea),
+              )}`}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-sm font-medium text-[#94A3B8]"
+            >
+              m²
+            </span>
+          </div>
           {errors.livingArea && (
             <FieldError
               id="step2-area-error"
@@ -248,43 +256,57 @@ export function StepTwo({ draft, onContinue, onBack }: StepTwoProps) {
           >
             {t.funnel.step2.rentLabel}
           </label>
-          <input
-            {...register("annualNetRent", { valueAsNumber: true })}
-            id="step2-rent"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            readOnly={rentUnknown}
-            placeholder={t.funnel.step2.rentPlaceholder}
-            aria-invalid={errors.annualNetRent ? true : undefined}
-            aria-describedby={
-              errors.annualNetRent ? "step2-rent-error" : undefined
-            }
-            className={`${FIELD_CLASSES} ${fieldBorder(
-              Boolean(errors.annualNetRent),
-            )} ${rentUnknown ? "opacity-50" : ""}`}
-          />
-          <label
-            htmlFor="step2-rent-unknown"
-            className="mt-2.5 flex cursor-pointer items-center gap-2.5 text-sm text-[#334155]"
-          >
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-medium text-[#94A3B8]"
+            >
+              €
+            </span>
             <input
-              id="step2-rent-unknown"
-              type="checkbox"
-              className="h-4 w-4 rounded border-[#CBD5E1] accent-[#C2410C]"
-              {...register("annualNetRentUnknown", {
-                onChange: handleUnknownChange,
-              })}
+              {...register("annualNetRent", { valueAsNumber: true })}
+              id="step2-rent"
+              type="number"
+              inputMode="decimal"
+              min={0}
+              step="any"
+              readOnly={rentUnknown}
+              placeholder={t.funnel.step2.rentPlaceholder}
+              aria-invalid={errors.annualNetRent ? true : undefined}
+              aria-describedby={
+                errors.annualNetRent ? "step2-rent-error" : undefined
+              }
+              className={`${FIELD_CLASSES} pl-9 ${fieldBorder(
+                Boolean(errors.annualNetRent),
+              )} ${rentUnknown ? "opacity-50" : ""}`}
             />
-            {t.funnel.step2.rentUnknown}
-          </label>
+          </div>
           {errors.annualNetRent && (
             <FieldError
               id="step2-rent-error"
               message={t.funnel.step2.errors.rent}
             />
           )}
+          <label
+            htmlFor="step2-rent-unknown"
+            className="mt-3 inline-flex cursor-pointer items-center gap-2.5 rounded-full border-2 border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#334155] transition-colors hover:border-[#CBD5E1] has-[:checked]:border-[#C2410C] has-[:checked]:bg-[#FFF7ED] has-[:checked]:text-[#C2410C] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#C2410C]"
+          >
+            <input
+              id="step2-rent-unknown"
+              type="checkbox"
+              className="peer sr-only"
+              {...register("annualNetRentUnknown", {
+                onChange: handleUnknownChange,
+              })}
+            />
+            <span
+              aria-hidden="true"
+              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[#CBD5E1] bg-white text-transparent transition-colors peer-checked:border-[#C2410C] peer-checked:bg-[#C2410C] peer-checked:text-white"
+            >
+              <Check className="h-2.5 w-2.5" strokeWidth={4} />
+            </span>
+            {t.funnel.step2.rentUnknown}
+          </label>
         </div>
 
         <div className="sm:col-span-2">
@@ -296,7 +318,9 @@ export function StepTwo({ draft, onContinue, onBack }: StepTwoProps) {
             <legend className="mb-2 text-sm font-medium text-[#0F172A]">
               {t.funnel.step2.conditionLabel}
             </legend>
-            <div className="grid gap-3 sm:grid-cols-3">
+            {/* md: not sm: – at 640–767px three columns squeeze the long
+                German labels (e.g. „Sanierungsbedürftig“) into ~80px. */}
+            <div className="grid gap-3 md:grid-cols-3">
               {conditions.map((condition) => {
                 const Icon = CONDITION_ICONS[condition];
                 return (

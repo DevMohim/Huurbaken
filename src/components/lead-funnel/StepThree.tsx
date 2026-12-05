@@ -88,8 +88,13 @@ export function StepThree({ draft, onContinue, onBack }: StepThreeProps) {
               <span className={TILE_ICON_BOX}>
                 <Icon aria-hidden="true" className="h-5 w-5" />
               </span>
-              <span className="flex-1 pt-3 text-sm font-semibold leading-snug text-[#0F172A]">
-                {t.timelines[timeline]}
+              <span className="flex-1 min-w-0 pt-0.5">
+                <span className="block text-sm font-semibold leading-snug text-[#0F172A]">
+                  {t.timelines[timeline]}
+                </span>
+                <span className="mt-1 block text-xs leading-snug text-[#64748B]">
+                  {t.funnel.step3.subs[timeline]}
+                </span>
               </span>
               <span aria-hidden="true" className={TILE_CHECK}>
                 <Check className="h-3 w-3" strokeWidth={3} />

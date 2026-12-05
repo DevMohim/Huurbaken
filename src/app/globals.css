@@ -20,4 +20,26 @@
     outline: 2px solid #c2410c;
     outline-offset: 2px;
   }
+
+  /* Native <details>/<summary> accordion: hide the default marker
+     (WebKit renders it via ::marker elsewhere). */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Number spinners collide with in-field unit adornments (m², €);
+     values are typed in. */
+  input[type="number"] {
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }

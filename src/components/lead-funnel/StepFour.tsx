@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -219,40 +218,33 @@ export function StepFour({
         </div>
 
         <div>
-          <label
-            htmlFor="step4-callback"
+          <span
+            id="step4-callback-label"
             className="mb-1.5 block text-sm font-medium text-[#0F172A]"
           >
             {t.funnel.step4.callbackLabel}
-          </label>
-          <div className="relative">
-            <select
-              {...register("callbackPreference")}
-              id="step4-callback"
-              required
-              aria-invalid={errors.callbackPreference ? true : undefined}
-              aria-describedby={
-                errors.callbackPreference
-                  ? "step4-callback-error"
-                  : undefined
-              }
-              className={`${FIELD_CLASSES} appearance-none pr-10 ${fieldBorder(
-                Boolean(errors.callbackPreference),
-              )}`}
-            >
-              <option value="">
-                {t.funnel.step4.callbackPlaceholder}
-              </option>
-              {callbackPreferences.map((preference) => (
-                <option key={preference} value={preference}>
+          </span>
+          <div
+            role="radiogroup"
+            aria-labelledby="step4-callback-label"
+            aria-describedby={
+              errors.callbackPreference ? "step4-callback-error" : undefined
+            }
+            className="flex flex-wrap gap-2"
+          >
+            {callbackPreferences.map((preference) => (
+              <label key={preference} className="cursor-pointer">
+                <input
+                  type="radio"
+                  value={preference}
+                  className="peer sr-only"
+                  {...register("callbackPreference")}
+                />
+                <span className="inline-flex h-[42px] items-center rounded-full border-2 border-[#E2E8F0] bg-white px-5 text-sm font-semibold text-[#0F172A] transition-colors peer-checked:border-[#C2410C] peer-checked:bg-[#FFF7ED] peer-checked:text-[#C2410C] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#C2410C]">
                   {t.callbacks[preference]}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
-            />
+                </span>
+              </label>
+            ))}
           </div>
           {errors.callbackPreference && (
             <FieldError
@@ -289,7 +281,7 @@ export function StepFour({
           )}
         </div>
 
-        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:col-span-2">
+        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 transition-colors has-[:checked]:border-[#C2410C] has-[:checked]:bg-[#FFF7ED] sm:col-span-2">
           <label
             htmlFor="step4-consent"
             className="flex cursor-pointer items-start gap-3"

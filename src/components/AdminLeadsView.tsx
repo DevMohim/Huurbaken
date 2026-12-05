@@ -49,7 +49,7 @@ export function AdminLeadsView() {
               <button
                 type="button"
                 onClick={clearData}
-                className="inline-flex h-[38px] items-center gap-2 rounded-full border border-[#FECACA] bg-white px-5 text-sm font-semibold text-[#B91C1C] transition-colors hover:bg-[#FEF2F2]"
+                className="inline-flex h-9.5 items-center gap-2 rounded-full border border-[#FECACA] bg-white px-5 text-sm font-semibold text-[#B91C1C] transition-colors hover:bg-[#FEF2F2]"
               >
                 <Trash2 aria-hidden="true" className="h-4 w-4" />
                 {t.admin.clearAll}
@@ -83,7 +83,7 @@ export function AdminLeadsView() {
                         type="button"
                         onClick={() => removeData(lead.referenceId)}
                         aria-label={`${t.admin.delete}: ${lead.referenceId}`}
-                        className="inline-flex h-[34px] items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 text-xs font-semibold text-[#64748B] transition-colors hover:border-[#FECACA] hover:text-[#B91C1C]"
+                        className="inline-flex h-9.5 items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 text-xs font-semibold text-[#64748B] transition-colors hover:border-[#FECACA] hover:text-[#B91C1C]"
                       >
                         <Trash2 aria-hidden="true" className="h-3.5 w-3.5" />
                         {t.admin.delete}

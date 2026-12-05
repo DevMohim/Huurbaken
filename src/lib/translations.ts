@@ -87,6 +87,191 @@ const de = {
       },
     },
   },
+  trust: {
+    ariaLabel: "Ihre Vorteile beim Direktverkauf",
+    items: {
+      commission: {
+        title: "Provisionsfrei",
+        sub: "Keine Verkaufsprovision",
+      },
+      viewings: {
+        title: "Ohne Besichtigungstouren",
+        sub: "Weniger Störungen für Mieter",
+      },
+      condition: {
+        title: "Im aktuellen Zustand",
+        sub: "Keine Renovierung nötig",
+      },
+      leases: {
+        title: "Mietverträge bleiben",
+        sub: "Für Mieter ändert sich nichts",
+      },
+    },
+  },
+  process: {
+    title: "So funktioniert's",
+    description:
+      "In drei klaren Schritten von der Anfrage bis zur Beurkundung – ohne Makler, ohne Besichtigungstouren.",
+    steps: [
+      {
+        title: "Angaben senden",
+        body: "Sie füllen den vierstufigen Fragebogen aus – kostenlos, unverbindlich und diskret.",
+        timing: "Dauer: wenige Minuten",
+      },
+      {
+        title: "Prüfung & Angebot",
+        body: "Wir prüfen Ihre Eckdaten und unterbreiten Ihnen ein individuelles Angebot.",
+        timing: "Typischerweise innerhalb weniger Werktage",
+      },
+      {
+        title: "Notar & Auszahlung",
+        body: "Nach der Beurkundung beim Notar und der Erfüllung der vereinbarten Voraussetzungen erfolgt die Auszahlung.",
+        timing: "Nach Beurkundung und erfüllten Voraussetzungen",
+      },
+    ],
+  },
+  comparison: {
+    title: "Direktverkauf statt Maklerverkauf",
+    description:
+      "Der Unterschied auf einen Blick – provisionsfrei, ohne öffentliche Besichtigungen und ohne Räumung.",
+    tableCaption:
+      "Vergleich zwischen klassischem Maklerverkauf und Direktverkauf an Huurbaken",
+    columns: {
+      criteria: "Kriterium",
+      broker: "Klassischer Maklerverkauf",
+      direct: "Direktverkauf an Huurbaken",
+    },
+    rows: {
+      commission: {
+        label: "Verkaufsprovision",
+        broker: "Maklerprovision fällig",
+        direct: "Provisionsfrei für Sie",
+      },
+      viewings: {
+        label: "Besichtigungen",
+        broker: "Öffentliche Besichtigungstouren",
+        direct: "Keine Besichtigungstouren",
+      },
+      condition: {
+        label: "Zustand",
+        broker: "Oft Vorbereitung und Renovierung",
+        direct: "Verkauf im aktuellen Zustand",
+      },
+      tenants: {
+        label: "Mieter",
+        broker: "Käufer wünschen häufig freien Verkauf",
+        direct: "Mieter bleiben im Haus",
+      },
+      process: {
+        label: "Abwicklung",
+        broker: "Exposé, Portalpräsenz, mehrere Termine",
+        direct: "Diskrete Prüfung, direkte Abwicklung",
+      },
+      timeline: {
+        label: "Zeitrahmen",
+        broker: "Abhängig von Nachfrage und Begehung",
+        direct: "Nach Ihren Vorstellungen",
+      },
+    },
+    disclaimer:
+      "Vereinfachende Darstellung – die Bedingungen hängen vom jeweiligen Einzelfall ab.",
+  },
+  acquisition: {
+    title: "Unser Erwerbsprofil",
+    description:
+      "Wir erwerben vermietete Wohnimmobilien in unterschiedlichen Lagen und Situationen – diskret und im aktuellen Zustand.",
+    items: {
+      rentedFlats: {
+        title: "Vermietete Wohnungen",
+        body: "Einzelwohnungen mit bestehenden Mietverhältnissen – ganz ohne Räumung.",
+      },
+      multiFamily: {
+        title: "Mehrfamilienhäuser",
+        body: "Häuser mit 3 bis 50+ Einheiten in Ballungsräumen und B-/C-Städten.",
+      },
+      portfolios: {
+        title: "Wohnportfolios",
+        body: "Mehrere Objekte auf einmal – auch über Stadtgrenzen hinweg.",
+      },
+      maintenance: {
+        title: "Instandhaltungsrückstand",
+        body: "Objekte mit Sanierungs- und Instandhaltungsrückstand.",
+      },
+      complexTenancies: {
+        title: "Komplexe Mietverhältnisse",
+        body: "Langjährige Mietverträge, unterschiedliche Mieterfälle, Sondervereinbarungen.",
+      },
+      mixedUse: {
+        title: "Wohn- & Geschäftshäuser",
+        body: "Mischnutzung mit vermieteten Wohn- und Gewerbeeinheiten.",
+      },
+    },
+  },
+  cases: {
+    title: "Beispielverläufe",
+    badge: "Demo",
+    note: "Die folgenden Verläufe sind fiktive Demo-Beispiele und stellen keine tatsächlichen Transaktionen dar.",
+    items: {
+      leipzig: {
+        title: "Mehrfamilienhaus, Leipzig – 8 Einheiten",
+        body: "Vermietetes Objekt mit langjährigen Mietverhältnissen und leichtem Instandhaltungsrückstand. Ablauf: diskrete Prüfung der Eckdaten, individuelles Angebot, Beurkundung beim Notar – die Mieter blieben im Haus.",
+      },
+      bielefeld: {
+        title: "Erbfall, Bielefeld – 2 Wohneinheiten",
+        body: "Verkauf aus einer Erbschaft ohne eigenen Nutzungswunsch. Die Eigentümer wollten zuerst eine unverbindliche Preiseinschätzung und entschieden sich anschließend für den Direktverkauf.",
+      },
+      kassel: {
+        title: "Wohnportfolio, Kassel – 14 Einheiten",
+        body: "Kleinportfolio mit gemischten Mietverhältnissen. Prüfung und Abwicklung über einen zentralen Ansprechpartner – ohne öffentliche Besichtigungstouren.",
+      },
+    },
+  },
+  faq: {
+    title: "Häufige Fragen",
+    description:
+      "Antworten auf die wichtigsten Fragen rund um den Verkauf einer vermieteten Immobilie.",
+    items: {
+      leases: {
+        question: "Bleiben die bestehenden Mietverträge bestehend?",
+        answer:
+          "Beim Verkauf einer vermieteten Immobilie gelten die bestehenden Mietverträge grundsätzlich fort (unter anderem nach § 566 BGB – „Kauf bricht nicht Miete“). Ob in Ihrem Einzelfall Besonderheiten gelten, sollte eine Rechtsberatung klären – diese Website ersetzt keine individuelle Rechtsberatung.",
+      },
+      free: {
+        question: "Ist die Bewertung wirklich kostenlos und unverbindlich?",
+        answer:
+          "Ja. Anfrage und Bewertung sind kostenfrei und unverbindlich – Sie entscheiden in Ruhe, ob Sie ein Angebot annehmen möchten.",
+      },
+      renovation: {
+        question: "Kann ich ein Objekt in schlechtem Zustand verkaufen?",
+        answer:
+          "Ja. Wir erwerben Objekte im aktuellen Zustand – ohne Renovierungspflicht. Der Zustand fließt selbstverständlich in die Bewertung ein.",
+      },
+      payment: {
+        question: "Wann erfolgt die Zahlung?",
+        answer:
+          "Die Zahlung erfolgt nach der Beurkundung beim Notar und nach Erfüllung der vereinbarten Voraussetzungen (z. B. Eintragung im Grundbuch). Die genauen Bedingungen werden vorab im Angebot transparent beschrieben.",
+      },
+      nextSteps: {
+        question: "Was passiert nach dem Absenden meiner Anfrage?",
+        answer:
+          "Wir prüfen Ihre Angaben und melden uns über den von Ihnen gewählten Kontaktweg. Eine Rückmeldung ist typischerweise innerhalb weniger Werktage zu erwarten – ein konkreter Zeitraum ist nicht garantiert.",
+      },
+      data: {
+        question: "Wie werden meine Daten behandelt?",
+        answer:
+          "Ihre Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und diskret behandelt. Details finden Sie in der Datenschutzerklärung.",
+      },
+    },
+  },
+  footer: {
+    tagline:
+      "Diskreter Immobilienankauf vermieteter Wohnimmobilien – provisionsfrei und ohne Umzug für Ihre Mieter.",
+    navigation: "Navigation",
+    legal: "Rechtliches",
+    demoNote:
+      "Fiktive Demo-Website: Firma, Kontaktdaten und Inhalte sind Beispieldaten und müssen vor einem echten Launch ersetzt werden.",
+    copyright: "© {year} Huurbaken – Demo",
+  },
   funnel: {
     title: "Unverbindliche Bewertung anfragen",
     description: "Vier kurze Schritte – Ihre Angaben bleiben diskret.",
@@ -108,7 +293,7 @@ const de = {
       heading: "Eckdaten zu Ihrer Immobilie",
       cityLabel: "Stadt",
       cityPlaceholder: "z. B. Berlin",
-      areaLabel: "Wohnfläche in m²",
+      areaLabel: "Wohnfläche",
       areaPlaceholder: "z. B. 85",
       unitsLabel: "Anzahl vermieteter Einheiten",
       unitsPlaceholder: "z. B. 4",
@@ -127,6 +312,12 @@ const de = {
     },
     step3: {
       heading: "In welchem Zeitrahmen möchten Sie verkaufen?",
+      subs: {
+        asap: "Sie möchten zeitnah verkaufen",
+        oneToThree: "Verkauf in den nächsten Monaten geplant",
+        threeToSix: "Etwas mehr Zeit für die Planung",
+        priceOnly: "Nur Marktwert – ohne Verkaufsabsicht",
+      },
       errors: {
         timeline: "Bitte wählen Sie einen Zeitrahmen aus.",
       },
@@ -141,7 +332,6 @@ const de = {
       phoneLabel: "Telefonnummer",
       phonePlaceholder: "z. B. 030 1234567",
       callbackLabel: "Bevorzugter Rückruf",
-      callbackPlaceholder: "Bitte auswählen",
       notesLabel: "Anmerkungen (optional)",
       notesPlaceholder: "Was sollten wir über Ihre Immobilie wissen?",
       consentLabel:
@@ -168,7 +358,13 @@ const de = {
     },
     confirmation: {
       heading: "Ihre Anfrage ist eingegangen.",
-      note: "Vielen Dank – Ihre unverbindliche Anfrage wurde bei uns erfasst. Bitte bewahren Sie die Referenznummer für Rückfragen auf.",
+      note: "Vielen Dank, {name} – Ihre unverbindliche Anfrage wurde bei uns erfasst. Bitte bewahren Sie die Referenznummer für Rückfragen auf.",
+      callbackWindowLabel: "Erwartete Rückmeldung",
+      callbackWindow: {
+        phone: "Rückruf innerhalb von 1–2 Werktagen",
+        email: "Antwort per E-Mail innerhalb von 1–2 Werktagen",
+        either: "Rückmeldung innerhalb von 1–2 Werktagen",
+      },
       summaryTitle: "Ihre Angaben im Überblick",
       unknown: "Weiß ich gerade nicht",
       consentGiven: "Erteilt",
@@ -320,6 +516,191 @@ const en: Translations = {
       },
     },
   },
+  trust: {
+    ariaLabel: "Your advantages when selling directly",
+    items: {
+      commission: {
+        title: "Commission-free",
+        sub: "No seller broker commission",
+      },
+      viewings: {
+        title: "No viewing tours",
+        sub: "Fewer disturbances for tenants",
+      },
+      condition: {
+        title: "Sold as-is",
+        sub: "No renovation needed",
+      },
+      leases: {
+        title: "Leases stay in place",
+        sub: "No changes for tenants",
+      },
+    },
+  },
+  process: {
+    title: "How it works",
+    description:
+      "Three clear steps from request to notarization – no broker, no viewing tours.",
+    steps: [
+      {
+        title: "Submit your details",
+        body: "Fill out the four-step form – free, non-binding and discreet.",
+        timing: "Takes a few minutes",
+      },
+      {
+        title: "Review & offer",
+        body: "We review your key details and send you an individual offer.",
+        timing: "Typically within a few business days",
+      },
+      {
+        title: "Notary & payment",
+        body: "After notarization and fulfilment of the agreed conditions, the payment is made.",
+        timing: "After notarization and required conditions",
+      },
+    ],
+  },
+  comparison: {
+    title: "Direct sale instead of a broker sale",
+    description:
+      "The difference at a glance – commission-free, without public viewings and without eviction.",
+    tableCaption:
+      "Comparison between a classic broker sale and a direct sale to Huurbaken",
+    columns: {
+      criteria: "Criterion",
+      broker: "Classic broker sale",
+      direct: "Direct sale to Huurbaken",
+    },
+    rows: {
+      commission: {
+        label: "Sales commission",
+        broker: "Broker commission payable",
+        direct: "Commission-free for you",
+      },
+      viewings: {
+        label: "Viewings",
+        broker: "Public viewing tours",
+        direct: "No viewing tours",
+      },
+      condition: {
+        label: "Condition",
+        broker: "Often preparation and renovation",
+        direct: "Sale in current condition",
+      },
+      tenants: {
+        label: "Tenants",
+        broker: "Buyers frequently prefer a vacant sale",
+        direct: "Tenants stay put",
+      },
+      process: {
+        label: "Process",
+        broker: "Exposé, portal listing, several appointments",
+        direct: "Discreet review, direct process",
+      },
+      timeline: {
+        label: "Timeline",
+        broker: "Depends on demand and viewings",
+        direct: "According to your wishes",
+      },
+    },
+    disclaimer:
+      "Simplified representation – the conditions depend on the individual case.",
+  },
+  acquisition: {
+    title: "Our acquisition profile",
+    description:
+      "We purchase tenanted residential property in a range of locations and situations – discreet and in current condition.",
+    items: {
+      rentedFlats: {
+        title: "Rented apartments",
+        body: "Single apartments with existing tenancies – no eviction.",
+      },
+      multiFamily: {
+        title: "Multi-family houses",
+        body: "Buildings with 3 to 50+ units in metropolitan and B/C cities.",
+      },
+      portfolios: {
+        title: "Residential portfolios",
+        body: "Multiple properties at once – including across city borders.",
+      },
+      maintenance: {
+        title: "Maintenance backlog",
+        body: "Properties with renovation and maintenance backlog.",
+      },
+      complexTenancies: {
+        title: "Complex tenancy situations",
+        body: "Long-standing leases, varied tenant cases, special arrangements.",
+      },
+      mixedUse: {
+        title: "Residential & commercial buildings",
+        body: "Mixed use with rented residential and commercial units.",
+      },
+    },
+  },
+  cases: {
+    title: "Example case studies",
+    badge: "Demo",
+    note: "The following case studies are fictional demo examples and do not represent actual transactions.",
+    items: {
+      leipzig: {
+        title: "Multi-family house, Leipzig – 8 units",
+        body: "Tenanted property with long-standing leases and minor maintenance backlog. Process: discreet review of key details, individual offer, notarization – the tenants stayed put.",
+      },
+      bielefeld: {
+        title: "Inherited property, Bielefeld – 2 units",
+        body: "Sale from an inheritance without own use plans. The owners first wanted a non-binding price indication and then decided on the direct sale.",
+      },
+      kassel: {
+        title: "Residential portfolio, Kassel – 14 units",
+        body: "Small portfolio with mixed tenancies. Review and process through a single point of contact – without public viewing tours.",
+      },
+    },
+  },
+  faq: {
+    title: "Frequently asked questions",
+    description:
+      "Answers to the most important questions about selling a tenanted property.",
+    items: {
+      leases: {
+        question: "Do the existing leases stay in place?",
+        answer:
+          "When selling a tenanted property, the existing leases generally continue (among other provisions under § 566 BGB – “purchase does not break the lease”). Whether your individual case involves special circumstances should be clarified with legal advice – this website does not replace individualized legal advice.",
+      },
+      free: {
+        question: "Is the valuation really free and non-binding?",
+        answer:
+          "Yes. The request and the valuation are free of charge and non-binding – you decide at your own pace whether to accept an offer.",
+      },
+      renovation: {
+        question: "Can I sell a property in poor condition?",
+        answer:
+          "Yes. We purchase properties in their current condition – without a renovation obligation. The condition is of course taken into account in the valuation.",
+      },
+      payment: {
+        question: "When is the payment made?",
+        answer:
+          "Payment is made after notarization and after fulfilment of the agreed conditions (e.g. registration in the land register). The exact conditions are described transparently in the offer beforehand.",
+      },
+      nextSteps: {
+        question: "What happens after I submit my request?",
+        answer:
+          "We review your details and get in touch via the channel you chose. A response is typically to be expected within a few business days – a specific timeframe is not guaranteed.",
+      },
+      data: {
+        question: "How is my data handled?",
+        answer:
+          "Your details are used solely to process your request and are treated confidentially. See the privacy notice for details.",
+      },
+    },
+  },
+  footer: {
+    tagline:
+      "Discreet acquisition of tenanted residential property – commission-free and without evicting your tenants.",
+    navigation: "Navigation",
+    legal: "Legal",
+    demoNote:
+      "Fictional demo website: company, contact details and content are sample data and must be replaced before a real launch.",
+    copyright: "© {year} Huurbaken – Demo",
+  },
   funnel: {
     title: "Request your non-binding valuation",
     description: "Four short steps – your details stay confidential.",
@@ -341,7 +722,7 @@ const en: Translations = {
       heading: "Key details of your property",
       cityLabel: "City",
       cityPlaceholder: "e.g. Berlin",
-      areaLabel: "Living area in m²",
+      areaLabel: "Living area",
       areaPlaceholder: "e.g. 85",
       unitsLabel: "Number of rented units",
       unitsPlaceholder: "e.g. 4",
@@ -360,6 +741,12 @@ const en: Translations = {
     },
     step3: {
       heading: "In which timeframe would you like to sell?",
+      subs: {
+        asap: "You want to sell soon",
+        oneToThree: "Sale planned in the coming months",
+        threeToSix: "A little more time for planning",
+        priceOnly: "Just the market value – no sale intended",
+      },
       errors: {
         timeline: "Please select a timeframe.",
       },
@@ -374,7 +761,6 @@ const en: Translations = {
       phoneLabel: "Phone number",
       phonePlaceholder: "e.g. +49 30 1234567",
       callbackLabel: "Preferred callback",
-      callbackPlaceholder: "Please select",
       notesLabel: "Notes (optional)",
       notesPlaceholder: "What should we know about your property?",
       consentLabel:
@@ -400,7 +786,13 @@ const en: Translations = {
     },
     confirmation: {
       heading: "Your request has been received.",
-      note: "Thank you – your non-binding request has been recorded. Please keep the reference number for any enquiries.",
+      note: "Thank you, {name} – your non-binding request has been recorded. Please keep the reference number for any enquiries.",
+      callbackWindowLabel: "Expected response",
+      callbackWindow: {
+        phone: "Phone call within 1–2 business days",
+        email: "Email reply within 1–2 business days",
+        either: "Response within 1–2 business days",
+      },
       summaryTitle: "Your details at a glance",
       unknown: "I don't know",
       consentGiven: "Given",

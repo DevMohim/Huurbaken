@@ -6,8 +6,10 @@ conversion is a free, non-binding request for a valuation and purchase offer
 (*unverbindliche Bewertung*).
 
 > **Demo content:** the company, contact details, reviews and metrics in this
-> project are fictional placeholders. Legal pages are clearly marked
-> placeholders and must be replaced before any real launch.
+> project are fictional placeholders. The confirmation screen's expected
+> response window (1–2 business days) is likewise a demo value configured in
+> `lib/translations.ts`. Legal pages are clearly marked placeholders — all of
+> this must be replaced before any real launch.
 
 ## Stack
 
@@ -15,6 +17,9 @@ conversion is a free, non-binding request for a valuation and purchase offer
 - Tailwind CSS
 - Lucide React icons
 - React Hook Form + Zod (per-step and full-payload validation)
+- Framer Motion (restrained section reveals and direction-aware funnel step
+  transitions; `MotionConfig reducedMotion="user"` honors the OS
+  prefers-reduced-motion setting)
 - `next/font` (Inter), no analytics or third-party tracking
 
 ## Getting started
@@ -94,16 +99,20 @@ cautiously and are not legal advice.
 ```
 src/
   app/
-    page.tsx               # home: Hero + LeadFunnel (header comes from layout)
-    layout.tsx             # providers, fonts, sticky header
+    page.tsx               # home: Hero, TrustStrip, LeadFunnel, ProcessSteps,
+                           # ComparisonSection, AcquisitionProfile, CaseStudies,
+                           # FaqSection (header/footer come from layout)
+    layout.tsx             # providers, fonts, sticky header, footer
     admin/leads/page.tsx   # viewer for applications saved in localStorage
     datenschutz/ impressum/
   components/
-    Header.tsx Hero.tsx LeadFunnel.tsx FacadeIllustration.tsx
+    Header.tsx Hero.tsx TrustStrip.tsx LeadFunnel.tsx FacadeIllustration.tsx
+    ProcessSteps.tsx ComparisonSection.tsx AcquisitionProfile.tsx
+    CaseStudies.tsx FaqSection.tsx Footer.tsx
     LanguageSwitch.tsx AdminLeadsView.tsx legal.tsx
     lead-funnel/           # StepOne … StepFour + shared field styles
   lib/
-    translations.ts        # central DE/EN dictionary
+    translations.ts        # central DE/EN dictionary (all sections)
     language-context.tsx   # locale state, persisted via cookie
     data-context.tsx       # shared `data` array (array of objects)
     lead.ts lead-schema.ts lead-draft.tsx

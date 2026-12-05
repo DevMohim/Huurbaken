@@ -202,7 +202,7 @@ export function Hero() {
 
               <button
                 type="submit"
-                className="inline-flex h-[42px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C2410C] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] md:w-auto"
+                className="inline-flex h-10.5 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C2410C] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#9A3412] md:w-auto"
               >
                 {t.hero.form.submit}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
